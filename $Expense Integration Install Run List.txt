@@ -1,0 +1,42 @@
+-- -----------------------------------------------------------------------------
+--                 UNIMARKET EXPENSES INTEGRATION
+-- -----------------------------------------------------------------------------
+-- [institution]
+-- -----------------------------------------------------------------------------
+-- File        : $Expense Integration Install Run List.txt
+-- Date        : 12/9/2025 
+-- -----------------------------------------------------------------------------
+-- Description : List of Scripts to Run for Expense Integration 
+-- -----------------------------------------------------------------------------
+-- To Do       : Verify Unimarket EZ Connect Setup.
+-- -----------------------------------------------------------------------------
+
+CREATE ORACLE USER - UNIEXP (OPTIONAL):
+          This Oracle User corresponds to entries in the 
+          Banner Finance user profile validation table (FIMSMGR.FOBOPROF)
+          *** EDIT SCRIPT BEFORE RUNNING ***
+          (Set password, table space and temporary tablespace parameters)
+   script: create_fomprof_user_uniexp.sql
+       
+CREATE TABLE
+   create_fzrgura.sql
+
+BUILD PACKAGE
+   Package Checklist
+      [ ]  Unimarket Login Value: E-External (gobtpac), B-Banner ID (spriden), SET constant k_login_type.
+      [ ]  Accounting - Document Level or Commodity Level, SET constant k_accounting_level.
+      [ ]  Bank Code for invoice, SET constant k_default_bank_code.
+      [ ]  Employee Address Type, Priority (code change).
+      [ ]  Set Vendor Invoice Code Format (week of) "REIM XX/XX/XXXX" (code change).
+      [ ]  Payment Due Date Logic (code change).
+   Compile:
+      fzkeprc_ex_pks.sql
+      fzkeprc_ex_pkb.sql
+
+GRANTS TO UNICON FOR WORKATO :
+   ** Run Script Below using BANINST1 user or a schema with the privilege's for Grants to FISHRS schema.   
+      expense_grants_to_unicon.sql
+
+REPORTING SCRIPT (OPTIONAL)
+   Modify script: invoice code prefix for expense invoices and coas code.   
+      BannerUnimarketExpenseTrackReport.sql
