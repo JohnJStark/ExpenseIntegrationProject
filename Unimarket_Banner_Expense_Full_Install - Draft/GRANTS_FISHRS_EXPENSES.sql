@@ -1,0 +1,62 @@
+-- -----------------------------------------------------------------------------
+--                 UNIMARKET EASYCONNECT 4.5.1
+-- -----------------------------------------------------------------------------
+-- Script Name : GRANTS_FISHRS_EXPENSES.sql
+-- Date        : 12/11/2025 
+-- -----------------------------------------------------------------------------
+-- Description : Script to grant access to Banner tables, view, functions and 
+--               packages to FISHRS schema. 
+-- -----------------------------------------------------------------------------
+-- To Do       : Run script under a user with privilege's to grant the
+--               privledges to the objects below.   
+-- -----------------------------------------------------------------------------
+
+/* Packages and Functions */
+grant EXECUTE on BANINST1.FB_COMMON to FISHRS;
+grant EXECUTE on BANINST1.FB_INVOICE_ACCTG to FISHRS;
+grant EXECUTE on BANINST1.FB_INVOICE_HEADER to FISHRS;
+grant EXECUTE on BANINST1.FB_INVOICE_HEADER_STRINGS to FISHRS;
+grant EXECUTE on BANINST1.FB_INVOICE_ITEM to FISHRS;
+grant EXECUTE on BANINST1.FB_JV_DETAIL to FISHRS;
+grant EXECUTE on BANINST1.FB_JV_HEADER to FISHRS;
+grant EXECUTE on BANINST1.FFKFOAP to FISHRS;
+grant EXECUTE on BANINST1.FGKABAL to FISHRS;
+grant EXECUTE on BANINST1.FOKSELS to FISHRS;
+grant EXECUTE on BANINST1.FOKTEXT to FISHRS;
+grant EXECUTE on BANINST1.FP_ENCUMBRANCE to FISHRS;
+grant EXECUTE on BANINST1.FP_INVOICE to FISHRS;
+grant EXECUTE on BANINST1.FP_JOURNAL_VOUCHER to FISHRS;
+grant EXECUTE on BANINST1.F_PO_HAS_INCOMPLETE_DOCS to FISHRS;
+grant EXECUTE on BANINST1.G$_DATE_PKG to FISHRS;
+grant EXECUTE on BANINST1.GB_COMMON to FISHRS;
+grant EXECUTE on BANINST1.GB_COMMON_STRINGS to FISHRS;
+grant EXECUTE on BANINST1.GB_GTVCURR to FISHRS;
+grant EXECUTE on BANINST1.F_CODE_EXISTS to FISHRS;
+grant EXECUTE on BANINST1.F_FUND_ORG_SECURITY_FNC to FISHRS;
+grant EXECUTE on BANINST1.GOKEVNT to FISHRS;
+grant EXECUTE on BANINST1.GOKPARM to FISHRS;
+-- TABLES  
+grant SELECT, UPDATE on FIMSMGR.FABINVH to FISHRS WITH GRANT OPTION;
+grant SELECT, UPDATE on FIMSMGR.FARINVA to FISHRS WITH GRANT OPTION;
+grant SELECT on FIMSMGR.FARINVC to FISHRS;
+grant SELECT on FIMSMGR.FARVINV to FISHRS;
+grant SELECT on FIMSMGR.FOBSYSC to FISHRS;
+grant SELECT, INSERT, UPDATE on FIMSMGR.FOBTEXT to FISHRS;
+grant SELECT on FIMSMGR.FTVFSPD to FISHRS;
+grant SELECT on FIMSMGR.FTVFSYR to FISHRS;
+grant SELECT on FIMSMGR.FTVSDAT to FISHRS;
+grant SELECT on FIMSMGR.FTVVEND to FISHRS WITH GRANT OPTION;
+grant SELECT, INSERT, UPDATE on FIMSMGR.FTVVENT to FISHRS;
+grant SELECT on GENERAL.GOBEACC to FISHRS;
+grant SELECT on GENERAL.GOBTPAC to FISHRS;
+grant SELECT on GENERAL.GXRDIRD to FISHRS;
+grant SELECT on SATURN.SPBPERS to FISHRS;
+grant SELECT on SATURN.SPRADDR to FISHRS WITH GRANT OPTION;
+grant SELECT on SATURN.SPRIDEN to FISHRS WITH GRANT OPTION;
+grant SELECT on TAISMGR.TBBDETC to FISHRS;
+grant SELECT on FIMSMGR.FABCHKS to FISHRS WITH GRANT OPTION;
+grant SELECT on FIMSMGR.FABINCK to FISHRS WITH GRANT OPTION;
+GRANT EXECUTE ON f_format_name  TO fishrs;
+GRANT SELECT ON SATURN.SPRTELE  TO FISHRS WITH GRANT OPTION;
+GRANT SELECT ON SATURN.SPBPERS  TO FISHRS WITH GRANT OPTION;
+GRANT SELECT ON GENERAL.GOREMAL TO FISHRS WITH GRANT OPTION;
