@@ -29,6 +29,10 @@ PACKAGE BODY        FISHRS.FZKEPRC_EX IS
                  of gobtpac. 
    UNI_20250512  Support for Commodity Level Accounting.
    UNI_20251119  Back out UNI_20250318. Login value based on k_login_type constant.
+   UNI_20260923  Fix increment of expense vendor invoice code
+                 suffix for more than three expense invoices 
+                 with the same week ending date. 
+
 
    FM REVISIONS:
    Date Stamp  Author        Description
@@ -126,10 +130,10 @@ end;
 */
 function get_bank_code(p_pidm NUMBER) RETURN VARCHAR2
 IS 
-   v_bank_code VARCHAR2(2) := k_default_bank_code; 
+   v_bank_code VARCHAR2(2) := k_default_bank_code;   -- [NEEDS CUSTOMER DATA - BS 1/20/25]
 BEGIN
 
-SELECT DISTINCT k_default_bank_code
+SELECT DISTINCT k_default_bank_code                  -- [NEEDS CUSTOMER DATA - BS 1/20/25]
   INTO v_bank_code
   FROM GXRDIRD
  WHERE GXRDIRD_PIDM = p_pidm
@@ -139,9 +143,9 @@ SELECT DISTINCT k_default_bank_code
 RETURN v_bank_code;
 EXCEPTION
   WHEN NO_DATA_FOUND THEN
-    RETURN k_default_bank_code;
+    RETURN k_default_bank_codE;                      -- [NEEDS CUSTOMER DATA - BS 1/20/25]
   WHEN OTHERS THEN 
-    RETURN k_default_bank_code;
+    RETURN k_default_bank_code;                      -- [NEEDS CUSTOMER DATA - BS 1/20/25]
 END;
 -- TC MOD 20131031 START ------------------------------------------------------
 function get_wo_code(p_fzrgura_doc_code VARCHAR2) RETURN VARCHAR2
@@ -190,8 +194,10 @@ BEGIN
       RETURN p_wo_code || 'B';
 -- MORE THAN 2 DUPLICATES - INCREMENT 'X' IF POSSIBLE        
    ELSE
-
-     RETURN  SUBSTR(v_work_wo_code,1,13) || CHR(ASCII(SUBSTR(v_wo_code_index,14,1) + 1));
+-- UNI_20260923 START ----------------------------------------------------------
+      RETURN  SUBSTR(v_work_wo_code,1,13) || CHR(ASCII(SUBSTR(v_work_wo_code,14,1))+1);
+--     RETURN  SUBSTR(v_work_wo_code,1,13) || CHR(ASCII(SUBSTR(v_wo_code_index,14,1) + 1));
+-- UNI_20260923 END   ----------------------------------------------------------
    END IF;
    RETURN v_work_wo_code ||'-S';
 EXCEPTION
